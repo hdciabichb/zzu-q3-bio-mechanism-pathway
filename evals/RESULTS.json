@@ -1,0 +1,112 @@
+{
+  "totals": {
+    "skill": 0,
+    "baseline": 45
+  },
+  "rows": [
+    {
+      "case": "egfr_mapk",
+      "skill": {
+        "svg": "mechanism.svg",
+        "entities_drawn": 10,
+        "relations_drawn": 11,
+        "distinct_relation_styles": 4,
+        "compartments_drawn": 4,
+        "defects": {
+          "edges_crossing_nodes": 0,
+          "relations_with_same_style": 0,
+          "unknown_direction_arrowed": 0,
+          "entities_without_evidence": 0,
+          "labels_overlapping_nodes": 0,
+          "labels_overlapping_labels": 0,
+          "compartments_missing": 0,
+          "compartment_order_wrong": 0,
+          "legend_missing": 0
+        },
+        "defect_total": 0
+      },
+      "baseline": {
+        "svg": "baseline.svg",
+        "entities_drawn": 10,
+        "relations_drawn": 11,
+        "distinct_relation_styles": 1,
+        "compartments_drawn": 0,
+        "defects": {
+          "edges_crossing_nodes": 4,
+          "relations_with_same_style": 1,
+          "unknown_direction_arrowed": 1,
+          "entities_without_evidence": 10,
+          "labels_overlapping_nodes": 4,
+          "labels_overlapping_labels": 1,
+          "compartments_missing": 1,
+          "compartment_order_wrong": 0,
+          "legend_missing": 1
+        },
+        "defect_total": 23
+      },
+      "skill_audit": {
+        "errors": 0,
+        "warnings": 1,
+        "info": 3
+      },
+      "skill_codes": [
+        "edge_rerouted",
+        "preview_skipped",
+        "print_density",
+        "print_density_low"
+      ]
+    },
+    {
+      "case": "tgfb_smad",
+      "skill": {
+        "svg": "mechanism.svg",
+        "entities_drawn": 9,
+        "relations_drawn": 10,
+        "distinct_relation_styles": 5,
+        "compartments_drawn": 4,
+        "defects": {
+          "edges_crossing_nodes": 0,
+          "relations_with_same_style": 0,
+          "unknown_direction_arrowed": 0,
+          "entities_without_evidence": 0,
+          "labels_overlapping_nodes": 0,
+          "labels_overlapping_labels": 0,
+          "compartments_missing": 0,
+          "compartment_order_wrong": 0,
+          "legend_missing": 0
+        },
+        "defect_total": 0
+      },
+      "baseline": {
+        "svg": "baseline.svg",
+        "entities_drawn": 9,
+        "relations_drawn": 10,
+        "distinct_relation_styles": 1,
+        "compartments_drawn": 0,
+        "defects": {
+          "edges_crossing_nodes": 3,
+          "relations_with_same_style": 1,
+          "unknown_direction_arrowed": 1,
+          "entities_without_evidence": 9,
+          "labels_overlapping_nodes": 5,
+          "labels_overlapping_labels": 1,
+          "compartments_missing": 1,
+          "compartment_order_wrong": 0,
+          "legend_missing": 1
+        },
+        "defect_total": 22
+      },
+      "skill_audit": {
+        "errors": 0,
+        "warnings": 1,
+        "info": 3
+      },
+      "skill_codes": [
+        "edge_rerouted",
+        "preview_skipped",
+        "print_density",
+        "print_density_low"
+      ]
+    }
+  ]
+}

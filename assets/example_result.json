@@ -1,0 +1,42 @@
+{
+  "case_id": "SYNTHETIC-EXAMPLE-NOT-A-BENCHMARK-CASE",
+  "status": "complete_synthetic_regression_example",
+  "figure": {
+    "svg": "mechanism.svg",
+    "png": "mechanism.png",
+    "pdf": "mechanism.pdf"
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "citation": "Synthetic example supplied with this Skill; not scientific evidence",
+      "locator": "assets/example_mechanism.json"
+    },
+    {
+      "id": "S2",
+      "citation": "Synthetic numeric values for renderer testing",
+      "locator": "nodes[*].data.log2Signal"
+    }
+  ],
+  "uncertainties": [
+    "Adapter A to Kinase K has intentionally unknown type and direction and remains undirected.",
+    "This is a software fixture, not a biological result."
+  ],
+  "changes": [
+    {
+      "version": "example-1",
+      "change": "Generated the editable SVG and real previews from the synthetic JSON."
+    }
+  ],
+  "artifacts": [
+    "mechanism.svg",
+    "mechanism.png",
+    "mechanism.pdf",
+    "entities.tsv",
+    "edges.tsv",
+    "sources.tsv",
+    "legend.json",
+    "manifest.json",
+    "audit.json"
+  ]
+}

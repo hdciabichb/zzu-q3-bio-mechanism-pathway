@@ -1,0 +1,324 @@
+{
+  "schema_version": "1.0",
+  "case_id": "EVAL-FIXTURE-TGFB-SMAD",
+  "title": "TGF-beta / SMAD signalling with SMAD7 feedback (evaluation fixture)",
+  "organism": "Homo sapiens (evaluation fixture)",
+  "sources": [
+    {
+      "id": "S1",
+      "type": "eval_fixture",
+      "citation": "Canonical TGF-beta/SMAD cascade as described in standard cell-signalling teaching material",
+      "locator": "fixture text: ligand-receptor through SMAD complex, transcription and SMAD7 feedback",
+      "quote": "Evaluation fixture assembled for software comparison; not a case answer and not a citation of a specific paper."
+    }
+  ],
+  "compartments": [
+    {
+      "id": "extracellular",
+      "label": "Extracellular space",
+      "kind": "extracellular",
+      "order": 1
+    },
+    {
+      "id": "membrane",
+      "label": "Plasma membrane",
+      "kind": "membrane",
+      "order": 2
+    },
+    {
+      "id": "cytosol",
+      "label": "Cytosol",
+      "kind": "cytoplasm",
+      "order": 3
+    },
+    {
+      "id": "nucleus",
+      "label": "Nucleus",
+      "kind": "nucleus",
+      "order": 4
+    }
+  ],
+  "nodes": [
+    {
+      "id": "TGFB1",
+      "label": "TGFB1 dimer",
+      "kind": "ligand",
+      "compartment": "extracellular",
+      "evidence_status": "direct",
+      "evidence": [
+        {
+          "source": "S1",
+          "locator": "ligand binds type II receptor"
+        }
+      ]
+    },
+    {
+      "id": "TGFBR2",
+      "label": "TGFBR2",
+      "kind": "protein",
+      "compartment": "membrane",
+      "state": "transmembrane",
+      "evidence_status": "direct",
+      "evidence": [
+        {
+          "source": "S1",
+          "locator": "ligand binds type II receptor"
+        }
+      ]
+    },
+    {
+      "id": "TGFBR1",
+      "label": "TGFBR1",
+      "kind": "protein",
+      "compartment": "membrane",
+      "state": "transmembrane",
+      "evidence_status": "direct",
+      "evidence": [
+        {
+          "source": "S1",
+          "locator": "type II receptor activates type I receptor"
+        }
+      ]
+    },
+    {
+      "id": "SMAD2",
+      "label": "SMAD2",
+      "kind": "protein",
+      "compartment": "cytosol",
+      "evidence_status": "direct",
+      "evidence": [
+        {
+          "source": "S1",
+          "locator": "type I receptor phosphorylates SMAD2"
+        }
+      ]
+    },
+    {
+      "id": "SMAD4",
+      "label": "SMAD4",
+      "kind": "protein",
+      "compartment": "cytosol",
+      "evidence_status": "direct",
+      "evidence": [
+        {
+          "source": "S1",
+          "locator": "SMAD2 binds SMAD4"
+        }
+      ]
+    },
+    {
+      "id": "SMAD_COMPLEX",
+      "label": "SMAD2-SMAD4",
+      "kind": "complex",
+      "compartment": "cytosol",
+      "evidence_status": "direct",
+      "evidence": [
+        {
+          "source": "S1",
+          "locator": "SMAD2 binds SMAD4"
+        }
+      ]
+    },
+    {
+      "id": "SMAD_COMPLEX_NUC",
+      "label": "SMAD2-SMAD4 (nuclear)",
+      "kind": "complex",
+      "compartment": "nucleus",
+      "evidence_status": "direct",
+      "evidence": [
+        {
+          "source": "S1",
+          "locator": "complex accumulates in the nucleus"
+        }
+      ]
+    },
+    {
+      "id": "SERPINE1",
+      "label": "SERPINE1",
+      "kind": "gene",
+      "compartment": "nucleus",
+      "evidence_status": "direct",
+      "evidence": [
+        {
+          "source": "S1",
+          "locator": "complex activates target gene transcription"
+        }
+      ]
+    },
+    {
+      "id": "SMAD7",
+      "label": "SMAD7",
+      "kind": "protein",
+      "compartment": "cytosol",
+      "evidence_status": "inferred",
+      "uncertainty": "Induction is inferred from the pathway description; the fixture carries no measurement.",
+      "evidence": [
+        {
+          "source": "S1",
+          "locator": "SMAD7 is induced and feeds back on the receptor"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_bind",
+      "source": "TGFB1",
+      "target": "TGFBR2",
+      "kind": "binding",
+      "direction": "source_to_target",
+      "evidence_status": "direct",
+      "label": "binds",
+      "evidence": [
+        {
+          "source": "S1",
+          "locator": "ligand binds type II receptor"
+        }
+      ]
+    },
+    {
+      "id": "e_recruit",
+      "source": "TGFBR2",
+      "target": "TGFBR1",
+      "kind": "recruitment",
+      "direction": "source_to_target",
+      "evidence_status": "direct",
+      "label": "recruits",
+      "evidence": [
+        {
+          "source": "S1",
+          "locator": "type II receptor activates type I receptor"
+        }
+      ]
+    },
+    {
+      "id": "e_phos",
+      "source": "TGFBR1",
+      "target": "SMAD2",
+      "kind": "phosphorylation",
+      "direction": "source_to_target",
+      "evidence_status": "direct",
+      "functional_effect_evidence": "phosphorylated SMAD2 is the active form",
+      "evidence": [
+        {
+          "source": "S1",
+          "locator": "type I receptor phosphorylates SMAD2"
+        }
+      ]
+    },
+    {
+      "id": "e_complex",
+      "source": "SMAD2",
+      "target": "SMAD4",
+      "kind": "complex_formation",
+      "direction": "source_to_target",
+      "evidence_status": "direct",
+      "label": "forms complex",
+      "evidence": [
+        {
+          "source": "S1",
+          "locator": "SMAD2 binds SMAD4"
+        }
+      ]
+    },
+    {
+      "id": "e_assembly",
+      "source": "SMAD4",
+      "target": "SMAD_COMPLEX",
+      "kind": "complex_formation",
+      "direction": "source_to_target",
+      "evidence_status": "direct",
+      "label": "assembles",
+      "evidence": [
+        {
+          "source": "S1",
+          "locator": "SMAD2 binds SMAD4"
+        }
+      ]
+    },
+    {
+      "id": "e_transport",
+      "source": "SMAD_COMPLEX",
+      "target": "SMAD_COMPLEX_NUC",
+      "kind": "transport",
+      "direction": "source_to_target",
+      "evidence_status": "direct",
+      "label": "nuclear import",
+      "evidence": [
+        {
+          "source": "S1",
+          "locator": "complex accumulates in the nucleus"
+        }
+      ]
+    },
+    {
+      "id": "e_transcription",
+      "source": "SMAD_COMPLEX_NUC",
+      "target": "SERPINE1",
+      "kind": "transcription",
+      "direction": "source_to_target",
+      "evidence_status": "direct",
+      "label": "activates",
+      "evidence": [
+        {
+          "source": "S1",
+          "locator": "complex activates target gene transcription"
+        }
+      ]
+    },
+    {
+      "id": "e_smad7",
+      "source": "SMAD_COMPLEX_NUC",
+      "target": "SMAD7",
+      "kind": "transcription",
+      "direction": "source_to_target",
+      "evidence_status": "inferred",
+      "uncertainty": "Induction is inferred from the pathway description; no measurement in this fixture.",
+      "label": "induces",
+      "evidence": [
+        {
+          "source": "S1",
+          "locator": "SMAD7 is induced"
+        }
+      ]
+    },
+    {
+      "id": "e_feedback",
+      "source": "SMAD7",
+      "target": "TGFBR1",
+      "kind": "inhibition",
+      "direction": "source_to_target",
+      "evidence_status": "inferred",
+      "uncertainty": "Feedback inhibition is inferred from the pathway description; the mechanism is summarised, not measured.",
+      "label": "inhibits",
+      "evidence": [
+        {
+          "source": "S1",
+          "locator": "SMAD7 feeds back on the receptor"
+        }
+      ]
+    },
+    {
+      "id": "e_unresolved",
+      "source": "SMAD7",
+      "target": "SMAD2",
+      "kind": "unknown",
+      "direction": "unknown",
+      "evidence_status": "unknown",
+      "uncertainty": "The fixture mentions an interaction without a stated direction, so no arrow is drawn.",
+      "evidence": [
+        {
+          "source": "S1",
+          "locator": "an interaction is mentioned without a direction"
+        }
+      ]
+    }
+  ],
+  "canvas": {
+    "width": 1700,
+    "height": 1200,
+    "layout": "compartment",
+    "legend": true,
+    "dpi": 200
+  }
+}
