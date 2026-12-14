@@ -1,0 +1,64 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='800' height='356' viewBox='0 0 800 356' font-family='DejaVu Sans, sans-serif' font-size='17' fill='#17364A' text-anchor='middle'>
+  <title>Fictional Yaro-R signaling, editable draft v1</title>
+  <desc>Fictional exercise. Source references S1, S2 and D1-D4 are defined in example.md. Values represent signal change, independent of regulatory direction.</desc>
+  <rect id='paper' width='800' height='356' fill='white'/>
+  <g font-family='Arial, sans-serif' id='zones' data-src='S1' font-size='16' font-weight='bold' fill='#466476'>
+    <rect x='16' y='54' width='274' height='212' fill='#F0F5FA'/>
+    <rect x='314' y='54' width='470' height='212' fill='#EFF7F5'/>
+    <g id='membrane'>
+      <rect x='290' y='54' width='24' height='212' fill='#D5E5E9'/>
+      <path d='M290 54V266M314 54V266' stroke='#7FA6B2' stroke-width='2'/>
+    </g>
+    <text text-anchor='middle' x='130' y='35'>Extracellular</text>
+    <text text-anchor='middle' x='302' y='35'>Membrane</text>
+    <text text-anchor='middle' x='552' y='35'>Cytosol</text>
+  </g>
+  <g id='edges' data-src='S2' fill='none' stroke='#27485B' stroke-width='3'>
+    <path id='e-bind' data-from='n-l' data-to='n-r' data-relation='binding' d='M180 160H228'/>
+    <path id='e-act' data-from='n-r' data-to='n-o' data-relation='activation' d='M376 149C452 149 463 110 536 110H581'/>
+    <path id='e-inh' data-from='n-r' data-to='n-t' data-relation='inhibition' d='M376 171C452 171 463 210 536 210H579'/>
+    <path id='end-act' data-for='e-act' d='M575 103L585 110L575 117Z' fill='#27485B'/>
+    <path id='end-inh' data-for='e-inh' d='M579 201V219' stroke-width='3.5'/>
+  </g>
+  <g font-family='Arial, sans-serif' id='nodes' font-size='19' font-weight='bold'>
+    <g id='n-l' data-src='S1 D1' transform='translate(110 160)'>
+      <rect x='-70' y='-34' width='140' height='68' rx='25' fill='white' stroke='#7794A4' stroke-width='1.5'/>
+      <text text-anchor='middle' id='label-l' x='0' y='-5'>Nemi-L</text>
+      <text text-anchor='middle' id='value-l' x='0' y='21' fill='#17364A'>0</text>
+    </g>
+    <g id='n-r' data-src='S1 D2' transform='translate(302 160)'>
+      <rect x='-74' y='-34' width='148' height='68' rx='16' fill='white' stroke='#426B7B' stroke-width='2'/>
+      <text text-anchor='middle' id='label-r' x='0' y='-5'>Yaro-R</text>
+      <text text-anchor='middle' id='value-r' x='0' y='21' fill='#526675'>NA</text>
+    </g>
+    <g id='n-o' data-src='S1 D3' transform='translate(671 110)'>
+      <rect x='-85' y='-34' width='170' height='68' rx='16' fill='white' stroke='#7794A4' stroke-width='1.5'/>
+      <text text-anchor='middle' id='label-o' x='0' y='-5'>Ovi-P</text>
+      <text text-anchor='middle' id='value-o' x='0' y='21' fill='#006C68'>+2</text>
+    </g>
+    <g id='n-t' data-src='S1 D4' transform='translate(671 210)'>
+      <rect x='-85' y='-34' width='170' height='68' rx='16' fill='white' stroke='#7794A4' stroke-width='1.5'/>
+      <text text-anchor='middle' id='label-t' x='0' y='-5'>Tali-P</text>
+      <text text-anchor='middle' id='value-t' x='0' y='21' fill='#A84618'>−1</text>
+    </g>
+  </g>
+  <g font-family='Arial, sans-serif' id='legend' font-size='16' text-anchor='start'>
+    <g id='legend-edges' data-src='S2'>
+      <g fill='none' stroke='#27485B' stroke-width='3'>
+        <path d='M132 295H178'/>
+        <path d='M324 295H365'/><path d='M360 288L372 295L360 302Z' fill='#27485B'/>
+        <path d='M526 295H572M572 286V304'/>
+      </g>
+      <text x='190' y='301'>Binding</text>
+      <text x='382' y='301'>Activation</text>
+      <text x='584' y='301'>Inhibition</text>
+    </g>
+    <g id='legend-data' data-src='D'>
+      <text x='38' y='338'>Δ signal (a.u.) · t1 − t0</text>
+      <text x='268' y='338' fill='#006C68'>+ increase</text>
+      <text x='402' y='338' fill='#A84618'>− decrease</text>
+      <text x='550' y='338' fill='#17364A'>0 same</text>
+      <text x='663' y='338' fill='#526675'>NA missing</text>
+    </g>
+  </g>
+</svg>

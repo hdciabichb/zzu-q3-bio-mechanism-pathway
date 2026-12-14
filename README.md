@@ -1,87 +1,41 @@
-# 生物机制与通路图绘制 Skill
+# Mechanism Figure · 1.0
 
-郑州大学第二期 p2｜赛题 `challenge-83d4f050`（生物机制与通路图绘制）
-入口文件：`SKILL.md`　｜　公开作品：<https://github.com/hdciabichb/q3-bio-mechanism-pathway>
+把有出处的机制材料转成能继续修改的科研图稿。适合从原始材料绘图、重建已有图形、修订通路关系，以及将已有数据映射到图中。
 
-把论文、图注、机制描述、实体关系表或带数据映射的材料，转成**可追溯、可编辑、可复核**的机制图 / 通路图，并交付真实 SVG/PNG/PDF、实体表、边表、来源表、审计与清单。
+## 使用
 
-图的科学语义写在 JSON 中间表示里，SVG 只是它的投影：布局不允许新增、删除、反转或合并任何一条关系；未经材料支持的方向不会被画成箭头。
+将整个目录放入宿主可加载的 Skill 位置，保留 `SKILL.md` 和 `examples/` 的相对关系。Harbor 安装后入口为 `/skills/weekly-skill/SKILL.md`。无需安装本包专用库，也不依赖个人目录、远程服务或固定绘图软件。
 
-## 一分钟跑通
+向支持 Skill 的 Agent 提供任务、原始材料、可选的原稿和输出要求。例如：
 
-```bash
-SKILL_HOME=<本目录>
-python3 "$SKILL_HOME/scripts/build_pathway.py" \
-  --input "$SKILL_HOME/assets/example_mechanism.json" \
-  --output-dir /tmp/demo --renderer auto
+> 使用 mechanism-figure。读取我提供的机制描述、图注、原始数据表和现有图稿。保留原稿中未要求修改的内容，按照修订意见更新相关对象。交付可编辑图稿和真实预览，列出主要关系的出处、数据映射、改动和待确认项。按随附案例的输出契约组织结果。
+
+Agent 需要具备与输入相匹配的文件读取能力、可编辑图稿生成或编辑能力，以及至少一种可实际渲染目标格式的工具。先查看运行环境提供的资源。遇到 PDF、Office 或专有工程时，选择支持该格式的读取和编辑工具。
+
+## 最小复用路径
+
+打开 [虚构改图练习](examples/example.md)，以 [mini.svg](examples/mini.svg) 为输入副本。SVG 内含膜带、跨膜节点、分支曲线、两种方向端点、无向结合边、活文字和定量标签。可单独复用其中的图形定义和分组方法。
+
+如自行配置这个示例，可通过系统软件源安装 Inkscape 1.2 或更高版本及 DejaVu Sans 字体，确认 `inkscape` 位于 PATH。以下命令只演示将已编辑的示例源稿导出为预览，工作目录为包含 `out/` 的目录。
+
+```sh
+inkscape out/figure.svg --export-area-page --export-width=1600 --export-filename=out/figure.png
 ```
 
-产出：`mechanism.svg`（可编辑）+ 真实 `mechanism.png` / `mechanism.pdf` + `mechanism.json`、
-`entities.tsv`、`edges.tsv`、`sources.tsv`、`legend.json`、`audit.json`、`render_report.json`、`manifest.json`。
+打开导出的 PNG 检查端点和文字。其他可用渲染器也可以完成此步骤。中文图稿应选择环境中实际存在、覆盖所用字符的字体。
 
-`assets/` 里的示例是**虚构软件夹具**，所有名称与数值只用于测试，不是任何生物学结论，也不是平台案例结果。
+## 维护与验证
 
-完整回归：
+修改边型、映射规则或图元后，使用同一份虚构输入检查相邻对象是否受到意外影响。可以逐次增加一个条件来测试边界情况。
 
-```bash
-python3 "$SKILL_HOME/scripts/self_test.py" --renderer auto
-```
+| 输入变化 | 应检查的结果 |
+|---|---|
+| 将某条调控改写为等义的被动句 | 箭头或横杠仍落在同一目标上 |
+| 只补充另一处定位 | 不凭两个位置创造转运边 |
+| 明确补充返回上游的抑制关系 | 出现指向指定上游对象的反馈横杠 |
+| 将一个零值改为缺失 | 标签和颜色同步变化，其他数值保持不变 |
+| 把短名改成长名 | 源稿仍可编辑，预览无文字溢出和端点遮挡 |
 
-## 它守住的几条硬规则
+需要评估使用效果时，在相同材料版本、任务、权限和工具条件下保留可比较的真实稿件。依据逐条核实的关系错误、遗漏、返工条目、导出次数和实际耗时进行比较，注明可复查的对象 ID 和版本。没有对照记录时不报告增益。
 
-| 规则 | 落点 |
-| --- | --- |
-| 激活必须是「有方向 + 正号」，抑制必须是「有方向 + 负号」 | `build_pathway.py` 校验与审计 |
-| 磷酸化/泛素化/修饰默认不等于激活或降解，声称调控须另有 `functional_effect_evidence` | 同上 |
-| 方向未知 → 不画箭头，只留 `?` 与 `direction unknown` | 语义 → SVG |
-| 连线不得从无关节点穿过（会被挡住而读成连到那个框） | 正交绕行 + `edge_crosses_node` 审计 |
-| 同一靶点的多条关系端点分开落位，箭头与 T 形不重合 | 端点扇出 |
-| 颜色/线宽/大小编码必须与 `encodings` 和图例同源 | 图例由编码生成，缺失值标 `NA` |
-| 受体跨膜节点必须在膜区室；错误定位触发审计 | `compartment_containment` 等 |
-| 未渲染就不声称有 PNG/PDF | `render_preview.py` 逐个后端报告实际结果 |
-
-## 目录
-
-| 路径 | 作用 |
-| --- | --- |
-| `SKILL.md` | 触发条件、执行流程、异常处置、范围与限制 |
-| `references/semantics.md` | 输入 JSON 规范与视觉语法（实体、关系、区室、编码） |
-| `references/guide.md` | 依赖、路径、维护与常见问题 |
-| `references/design-and-validation.md` | 设计取舍与验证边界 |
-| `scripts/build_pathway.py` | 主构建器：校验 → 布局 → 绕行 → SVG + 表格 + 审计 + 清单 |
-| `scripts/render_preview.py` | 真实 PNG/PDF 导出链与结果核对 |
-| `scripts/check_result.py` | 按案例 `output_contract` 校验 `result.json` 与产物 |
-| `scripts/self_test.py` | 14 项离线/真实渲染回归 |
-| `assets/` | 虚构示例输入、示例契约、样式表 |
-| `evals/` | 本地对照：朴素基线渲染器、客观打分脚本、两个通路夹具、对照结果 |
-
-## 本地对照（不是官方案例）
-
-`evals/` 用**同一个输入 JSON** 各画一张图：一张走本 Skill 的语义闸门与校验，一张走
-`evals/baseline_naive.py` 的朴素画法（同一形状、同一箭头、无区室、无图例、无证据、无校验），
-再用 `evals/score.py` 按几何与输入客观数缺陷：
-
-```bash
-python3 evals/run_comparison.py
-```
-
-结果见 `evals/RESULTS.md`。这是可复跑的本地消融，用来说明闸门挡住了什么；
-官方 3 个固定案例、基础 Agent 与重复 3 次由平台执行，本目录不提供也不冒充。
-
-## 依赖
-
-核心（校验、布局、SVG、表格、审计、清单）只用 **Python 3.10+ 标准库**。
-PNG/PDF 需要至少一个后端，按顺序尝试：
-
-`resvg-py` → `cairosvg` → `rsvg-convert` → `inkscape` → 无头 Chromium/Edge → `PyMuPDF` → ImageMagick
-
-`resvg-py` 自带渲染器、不依赖系统库，因此被放在第一位；每个后端是否真的可用由**试渲染**判定，不看模块能否 import。若全部失败，脚本如实报告每个后端与失败原因，并保留 SVG，不会伪造 PNG/PDF。
-
-## 边界
-
-- 自动审计验证结构与文件一致性，**不证明对原文的科学解释正确**；关键图面仍需逐条对照材料。
-- 不声称完整 SBGN PD/AF/ER 合规；使用的是受 SBGN 语义启发的简图语法。
-- 膜区室以区带表示，受体置于带内，不绘制脂双层。
-- 极密的网络需要拆图或给显式坐标；容器不替使用者做生物学取舍。
-
-许可证：MIT。提交包内不含任何账号凭证或 API Key。
+本包为自编绘图方法和虚构练习。图形约定借鉴 SBGN 的表达区分，适用范围与实际使用规则见 [SKILL.md](SKILL.md)。未知生物学关系、不可辨认的原稿内容和缺失原始数据需要单独说明。本地烟雾测试记录保存在提交目录之外；不将本示例视为正式案例或评分。
